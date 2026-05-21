@@ -1,0 +1,95 @@
+DROP TABLE IF EXISTS CITA;
+DROP TABLE IF EXISTS TIENDA;
+DROP TABLE IF EXISTS SERVICIO;
+DROP TABLE IF EXISTS PELUQUERO;
+DROP TABLE IF EXISTS CLIENTE;
+DROP TABLE IF EXISTS USUARIO;
+
+CREATE TABLE USUARIO (
+    idUsuario INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombreUsuario TEXT NOT NULL UNIQUE,
+    contrasena TEXT NOT NULL,
+    rol TEXT NOT NULL,
+    fotoPerfil TEXT
+);
+
+CREATE TABLE CLIENTE (
+    idCliente INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    apellidos TEXT NOT NULL,
+    dni TEXT NOT NULL,
+    telefono TEXT,
+    email TEXT,
+    idUsuario INTEGER NOT NULL UNIQUE,
+    foto TEXT DEFAULT '/var/www/html/dgaresc1105/barber/imagenes/imagenPorDefectoCliente.png',
+    FOREIGN KEY (idUsuario) REFERENCES USUARIO(idUsuario)
+);
+
+CREATE TABLE PELUQUERO (
+    idPeluquero INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombre TEXT NOT NULL,
+    apellidos TEXT NOT NULL,
+    telefono TEXT,
+    email TEXT,
+    especialidad TEXT,
+    foto TEXT DEFAULT '/var/www/html/dgaresc1105/barber/imagenes/imagenPorDefecto.jpg',
+    idUsuario INTEGER NOT NULL UNIQUE,
+    FOREIGN KEY (idUsuario) REFERENCES USUARIO(idUsuario)
+);
+
+CREATE TABLE SERVICIO (
+    idServicio INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombreServicio TEXT NOT NULL,
+    duracion INTEGER NOT NULL,
+    precio REAL NOT NULL
+);
+
+CREATE TABLE TIENDA (
+    idTienda INTEGER PRIMARY KEY AUTOINCREMENT,
+    nombreTienda TEXT NOT NULL,
+    direccion TEXT,
+    telefono TEXT,
+    horario TEXT
+);
+
+CREATE TABLE CITA (
+    idCita INTEGER PRIMARY KEY AUTOINCREMENT,
+    fecha TEXT NOT NULL,
+    horaInicio TEXT NOT NULL,
+    horaFin TEXT NOT NULL,
+    estadoCita TEXT NOT NULL,
+    idCliente INTEGER NOT NULL,
+    idPeluquero INTEGER NOT NULL,
+    idServicio INTEGER NOT NULL,
+    FOREIGN KEY (idCliente) REFERENCES CLIENTE(idCliente),
+    FOREIGN KEY (idPeluquero) REFERENCES PELUQUERO(idPeluquero),
+    FOREIGN KEY (idServicio) REFERENCES SERVICIO(idServicio)
+);
+
+INSERT INTO USUARIO (nombreUsuario, contrasena, rol, fotoPerfil)
+VALUES
+('peluquero1', '1234', 'PELUQUERO', NULL),
+('cliente1', '1234', 'CLIENTE', NULL);
+
+INSERT INTO CLIENTE (nombre, apellidos, dni, telefono, email, idUsuario, foto)
+VALUES
+('Laura', 'Martínez Ruiz', '22222222B', '600333444', 'laura@barberquotes.com', 2, '/var/www/html/dgaresc1105/barber/imagenes/imagenPorDefectoCliente.png');
+
+INSERT INTO PELUQUERO (nombre, apellidos, telefono, email, especialidad, foto, idUsuario)
+VALUES
+('Carlos', 'García López', '600111222', 'carlos@barberquotes.com', 'Corte masculino y barba', '/var/www/html/dgaresc1105/barber/imagenes/imagenPorDefecto.jpg', 1);
+
+INSERT INTO SERVICIO (nombreServicio, duracion, precio)
+VALUES
+('Corte de pelo', 30, 12.00),
+('Arreglo de barba', 20, 8.00),
+('Corte + barba', 45, 18.00);
+
+INSERT INTO TIENDA (nombreTienda, direccion, telefono, horario)
+VALUES
+('Barber Quotes', 'Calle Principal 1', '600000000', 'Lunes a Viernes 09:00-20:00');
+
+INSERT INTO CITA (fecha, horaInicio, horaFin, estadoCita, idCliente, idPeluquero, idServicio)
+VALUES
+('2026-05-20', '10:00:00', '10:30:00', 'CONFIRMADA', 1, 1, 1),
+('2026-05-20', '12:00:00', '12:45:00', 'CONFIRMADA', 1, 1, 3);

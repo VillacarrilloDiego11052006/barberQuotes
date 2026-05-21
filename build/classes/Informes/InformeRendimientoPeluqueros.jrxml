@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="InformeRendimientoPeluqueros"
+              pageWidth="842"
+              pageHeight="595"
+              orientation="Landscape"
+              columnWidth="802"
+              leftMargin="20"
+              rightMargin="20"
+              topMargin="20"
+              bottomMargin="20"
+              uuid="a1111111-2222-3333-4444-555555555555">
+
+    <property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+
+    <parameter name="tituloResumen" class="java.lang.String"/>
+
+    <field name="peluquero" class="java.lang.String"/>
+    <field name="totalCitas" class="java.lang.Integer"/>
+    <field name="confirmadas" class="java.lang.Integer"/>
+    <field name="finalizadas" class="java.lang.Integer"/>
+    <field name="canceladas" class="java.lang.Integer"/>
+    <field name="ingresos" class="java.lang.String"/>
+    <field name="ingresosNumero" class="java.lang.Double"/>
+
+    <title>
+        <band height="95">
+            <rectangle>
+                <reportElement mode="Opaque" x="0" y="0" width="802" height="55" backcolor="#00739D" uuid="b1111111-2222-3333-4444-555555555555"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="18" y="12" width="560" height="30" forecolor="#FFFFFF" uuid="b2222222-2222-3333-4444-555555555555"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="22" isBold="true"/>
+                </textElement>
+                <text><![CDATA[INFORME DE RENDIMIENTO POR PELUQUERO]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="650" y="15" width="130" height="25" forecolor="#FFFFFF" uuid="b3333333-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <text><![CDATA[BARBER QUOTES]]></text>
+            </staticText>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="0" y="68" width="802" height="20" uuid="b4444444-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="12" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$P{tituloResumen}]]></textFieldExpression>
+            </textField>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="25">
+            <rectangle>
+                <reportElement mode="Opaque" x="0" y="0" width="802" height="22" backcolor="#00739D" uuid="c1111111-2222-3333-4444-555555555555"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <staticText>
+                <reportElement x="20" y="3" width="210" height="16" forecolor="#FFFFFF" uuid="c2222222-2222-3333-4444-555555555555"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Peluquero]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="250" y="3" width="80" height="16" forecolor="#FFFFFF" uuid="c3333333-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Total citas]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="350" y="3" width="90" height="16" forecolor="#FFFFFF" uuid="c4444444-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Confirmadas]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="460" y="3" width="90" height="16" forecolor="#FFFFFF" uuid="c5555555-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Finalizadas]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="570" y="3" width="90" height="16" forecolor="#FFFFFF" uuid="c6666666-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Canceladas]]></text>
+            </staticText>
+
+            <staticText>
+                <reportElement x="680" y="3" width="100" height="16" forecolor="#FFFFFF" uuid="c7777777-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Ingresos]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="24">
+            <textField isBlankWhenNull="true">
+                <reportElement x="20" y="3" width="210" height="18" uuid="d1111111-2222-3333-4444-555555555555"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{peluquero}]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="250" y="3" width="80" height="18" uuid="d2222222-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{totalCitas}]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="350" y="3" width="90" height="18" uuid="d3333333-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{confirmadas}]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="460" y="3" width="90" height="18" uuid="d4444444-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{finalizadas}]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="570" y="3" width="90" height="18" uuid="d5555555-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="9"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{canceladas}]]></textFieldExpression>
+            </textField>
+
+            <textField isBlankWhenNull="true">
+                <reportElement x="680" y="3" width="100" height="18" uuid="d6666666-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="9" isBold="true"/>
+                </textElement>
+                <textFieldExpression><![CDATA[$F{ingresos}]]></textFieldExpression>
+            </textField>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="25">
+            <rectangle>
+                <reportElement mode="Opaque" x="0" y="0" width="802" height="20" backcolor="#00739D" uuid="f1111111-2222-3333-4444-555555555555"/>
+                <graphicElement>
+                    <pen lineWidth="0.0"/>
+                </graphicElement>
+            </rectangle>
+
+            <textField pattern="dd/MM/yyyy">
+                <reportElement x="10" y="3" width="120" height="14" forecolor="#FFFFFF" uuid="f2222222-2222-3333-4444-555555555555"/>
+                <textElement verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+            </textField>
+
+            <textField>
+                <reportElement x="650" y="3" width="140" height="14" forecolor="#FFFFFF" uuid="f3333333-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle">
+                    <font size="8"/>
+                </textElement>
+                <textFieldExpression><![CDATA["Página " + $V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="310">
+            <staticText>
+                <reportElement x="0" y="20" width="802" height="24" uuid="e1111111-2222-3333-4444-555555555555"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle">
+                    <font size="13" isBold="true"/>
+                </textElement>
+                <text><![CDATA[Comparativa de estados por peluquero]]></text>
+            </staticText>
+
+            <barChart>
+                <chart evaluationTime="Report">
+                    <reportElement x="90" y="55" width="620" height="230" uuid="e2222222-2222-3333-4444-555555555555"/>
+                    <chartTitle/>
+                    <chartSubtitle/>
+                    <chartLegend/>
+                </chart>
+
+                <categoryDataset>
+                    <dataset resetType="Report"/>
+
+                    <categorySeries>
+                        <seriesExpression><![CDATA["Confirmadas"]]></seriesExpression>
+                        <categoryExpression><![CDATA[$F{peluquero}]]></categoryExpression>
+                        <valueExpression><![CDATA[$F{confirmadas}]]></valueExpression>
+                    </categorySeries>
+
+                    <categorySeries>
+                        <seriesExpression><![CDATA["Finalizadas"]]></seriesExpression>
+                        <categoryExpression><![CDATA[$F{peluquero}]]></categoryExpression>
+                        <valueExpression><![CDATA[$F{finalizadas}]]></valueExpression>
+                    </categorySeries>
+
+                    <categorySeries>
+                        <seriesExpression><![CDATA["Canceladas"]]></seriesExpression>
+                        <categoryExpression><![CDATA[$F{peluquero}]]></categoryExpression>
+                        <valueExpression><![CDATA[$F{canceladas}]]></valueExpression>
+                    </categorySeries>
+                </categoryDataset>
+
+                <barPlot>
+                    <plot/>
+                    <itemLabel/>
+                    <categoryAxisFormat>
+                        <axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+                    </categoryAxisFormat>
+                    <valueAxisFormat>
+                        <axisFormat labelColor="#000000" tickLabelColor="#000000" axisLineColor="#000000"/>
+                    </valueAxisFormat>
+                </barPlot>
+            </barChart>
+        </band>
+    </summary>
+
+</jasperReport>
